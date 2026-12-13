@@ -33,14 +33,14 @@ flowchart TB
 
 | Phase | Feature | Details |
 |---|---|---|
+| ★ | Config system | Plain `.conf` file; all knobs exposed as shell variables, validated at startup |
+| ★ | PID management | `flock` instance lock (one supervisor per `NAME`), plus supervisor and child PID files for external status queries |
 | 1 | Dynamic proxy | Runs any command defined in config; supports arbitrary executables |
-| 2 | Structured logging | Timestamped log lines to stdout + one log file per day, pruned after `LOG_RETENTION_DAYS` |
 | 3 | Resource watchdog | CPU % (measured per interval, must last `CPU_SUSTAIN` seconds) and memory MB limits, summed over the child's process group from `/proc`; stops the child on breach |
 | 4 | Restart policy | `always`, `on-failure`, or `never`; exponential backoff (1s, 2s, 4s … `MAX_RESTART_DELAY`), reset once the child stays up `MIN_UPTIME` seconds; exits with the child's status when it stops |
 | 5 | Signal handling | `SIGTERM` / `SIGINT` forwarded to the child's whole process group; waits for a clean exit, `SIGKILL` after `STOP_TIMEOUT` |
-| ★ | PID management | `flock` instance lock (one supervisor per `NAME`), plus supervisor and child PID files for external status queries |
+| 2 | Structured logging | Timestamped log lines to stdout + one log file per day, pruned after `LOG_RETENTION_DAYS` |
 | ★ | Status CLI | Supervisor + child status with resource usage via `ps`; exit code 0/1, used as the liveness probe |
-| ★ | Config system | Plain `.conf` file; all knobs exposed as shell variables, validated at startup |
 | ★ | Tests | Behaviour tests that run real supervisors against real processes |
 
 ---
